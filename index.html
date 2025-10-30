@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Fórmula 1</title>
+    <style>
+        * {
+           
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000, #111, #d40000);
+            color: #fff;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            color: #ff1b1b;
+            text-transform: none;
+             font-family: Georgia, serif;
+            letter-spacing: 2px;
+        }
+
+        section {
+            background: rgba(0,0,0,0.85);
+            border: 2px solid #d40000;
+            border-radius: 20px;
+            box-shadow: 0 0 25px #d40000aa;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .question {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        button {
+            background: #222;
+            color: #fff;
+            border: 2px solid #d40000;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background: #d40000;
+            transform: scale(1.05);
+        }
+
+        #next-btn {
+            display: none;
+            margin-top: 20px;
+            background: #d40000;
+            border: none;
+            width: 100%;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        #next-btn:hover {
+            background: #ff1b1b;
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Quiz sobre a Fórmula 1 </h1>
+    </header>
+
+    <section>
+        <div id="quiz">
+            <div id="question" class="question">Carregando...</div>
+            <div id="answers" class="answers"></div>
+            <button id="next-btn">Próxima</button>
+            <div id="score" class="score"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© Todos os direitos são reservados ao grupo FAST e FURIOUS ©</p>
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                question: "Quem é o piloto com mais títulos mundiais na F1?",
+                answers: [
+                    { text: "Michael Schumacher", correct: false },
+                    { text: "Lewis Hamilton", correct: true },
+                    { text: "Ayrton Senna", correct: false },
+                    { text: "Sebastian Vettel", correct: false }
+                ]
+            },
+            {
+                question: "Em que ano a Fórmula 1 começou oficialmente?",
+                answers: [
+                    { text: "1946", correct: false },
+                    { text: "1960", correct: false },
+                    { text: "1950", correct: true },
+                    { text: "1975", correct: false }
+                ]
+            },
+            {
+                question: "Qual equipe tem mais títulos de construtores?",
+                answers: [
+                    { text: "McLaren", correct: false },
+                    { text: "Red Bull", correct: false },
+                    { text: "Mercedes", correct: false },
+                    { text: "Ferrari", correct: true }
+                ]
+            },
+            {
+                question: "Qual circuito é conhecido como 'Templo da Velocidade'?",
+                answers: [
+                    { text: "Monza", correct: true },
+                    { text: "Silverstone", correct: false },
+                    { text: "Spa-Francorchamps", correct: false },
+                    { text: "Interlagos", correct: false }
+                ]
+            },
+            {
+                question: "Qual é o país de origem da equipe Red Bull Racing?",
+                answers: [
+                    { text: "Alemanha", correct: false },
+                    { text: "Estados Unidos", correct: false },
+                    { text: "Áustria", correct: true },
+                    { text: "Suíça", correct: false }
+                ]
+            }
+        ];
+
+        const questionElement = document.getElementById("question");
+        const answersContainer = document.getElementById("answers");
+        const nextButton = document.getElementById("next-btn");
+        const scoreElement = document.getElementById("score");
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            nextButton.innerHTML = "Próxima";
+            showQuestion();
+        }
+
+        function showQuestion() {
+            resetState();
+            const currentQuestion = questions[currentQuestionIndex];
+            questionElement.textContent = currentQuestion.question;
+
+            currentQuestion.answers.forEach(answer => {
+                const button = document.createElement("button");
+                button.textContent = answer.text;
+                answersContainer.appendChild(button);
+                button.addEventListener("click", () => selectAnswer(answer, button));
+            });
+        }
+
+        function resetState() {
+            nextButton.style.display = "none";
+            answersContainer.innerHTML = "";
+            scoreElement.textContent = "";
+        }
+
+        function selectAnswer(answer, button) {
+            const buttons = answersContainer.querySelectorAll("button");
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (answer.correct) {
+                button.style.background = "#008f39";
+                score++;
+            } else {
+                button.style.background = "#a00000";
+            }
+
+            nextButton.style.display = "block";
+        }
+
+        function showScore() {
+            resetState();
+            questionElement.textContent = " 🏁 Fim do Quiz!";
+            scoreElement.textContent = `Você acertou ${score} de ${questions.length} perguntas!`;
+            nextButton.textContent = "Jogar novamente";
+            nextButton.style.display = "block";
+        }
+
+        function handleNextButton() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                showQuestion();
+            } else {
+                showScore();
+            }
+        }
+
+        nextButton.addEventListener("click", () => {
+            if (currentQuestionIndex < questions.length) {
+                handleNextButton();
+            } else {
+                startQuiz();
+            }
+        });
+
+        startQuiz();
+    </script>
+
+</body>
+</html>
